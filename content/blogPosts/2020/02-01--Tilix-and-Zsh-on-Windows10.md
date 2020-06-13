@@ -5,7 +5,7 @@ subtitle: "Windows Subsystem for Linux"
 image: "Tilix.png"
 imageTitle: "Tilix"
 imageAlt: "Tilix with Zsh running on WSL on Windows 10."
-date: "2020-02-01T00:00:00-07:00"
+date: "2020-02-01T10:00:00+0100"
 tags:
   - "windows"
   - "wsl"

@@ -5,7 +5,7 @@ subtitle: "PowerLine, Suggestions and more"
 image: "PowerShell-PowerLine.png"
 imageTitle: "PowerShell PowerLine"
 imageAlt: "Windows Terminal with PowerShell and PowerLine."
-date: "2020-03-19T00:00:00-07:00"
+date: "2020-03-19T10:00:00+0100"
 tags:
   - "windows"
   - "powershell"
@@ -42,8 +42,8 @@ There is also a upcomming [second "Oh-My-Posh"](http://pecigonzalo.github.io/Oh-
 
 ### PowerShell $Profile config
 
-To create use `PowerShell`New-Item -path $Profile -type file –force``.  
-You can edit your profile config with e.g. `nano $PROFILE`.
+To create a new profile config use `New-Item -path $Profile -type file –force`.  
+You can edit your profile config with every text editor e.g. `nano $PROFILE`.
 
 ```PowerShell
 Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
