@@ -9,7 +9,7 @@ miniBio: "Software-Developer, -DevOp, -Architect, -Analyst, Scrum-Master and mor
 portrait: ""
 handle: "@cursorbeat"
 username: "cursorbeat"
-twitterURL: "https://twitter.com/AdiGrimm"
+mastodonURL: "https://mastodon.social/@GrimmA"
 githubURL: "https://github.com/adrian-grimm"
 linkedinURL: "https://www.linkedin.com/in/adrian-grimm"
 ---

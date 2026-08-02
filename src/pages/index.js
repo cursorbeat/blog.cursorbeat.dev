@@ -2,36 +2,36 @@ import React from 'react';
 import { Link, graphql } from 'gatsby';
 import PropTypes from 'prop-types';
 import Layout from '../templates/layout';
+import Seo from '../utils/Seo';
 import { IndexPageWrapper } from '../styles/index/IndexStyles';
 import BlogListing from '../components/index/BlogListing';
 
-import Twitter from '../images/svg/TwitterSVG';
+import Mastodon from '../images/svg/MastodonSVG';
 import Instagram from '../images/svg/InstagramSVG';
 import Linkedin from '../images/svg/LinkedinSVG';
 import Github from '../images/svg/GithubSVG';
 import Arrow from '../images/svg/DownArrowSVG';
 
+const buildSeo = data => ({
+  page: `index`,
+  title: '',
+  description: `${data.me.childMdx.frontmatter.miniBio}`,
+  url: `https://blog.cursorbeat.dev/`,
+  imgUrl: `${data.pageImg.publicURL}`,
+  imgAlt: 'cursorbeat logo, mastodon, github icons with @cursorbeat username',
+  breadcrumbs: [],
+});
+
 const Index = ({ path, data }) => {
   const {
     miniBio,
-    twitterURL,
+    mastodonURL,
     githubURL,
     linkedinURL,
   } = data.me.childMdx.frontmatter;
 
-  const seo = {
-    page: `index`,
-    title: '',
-    description:`${miniBio}`,
-    url: `https://blog.cursorbeat.dev/`,
-    imgUrl: `${data.pageImg.publicURL}`,
-    imgAlt:
-      'cursorbeat logo, twitter, github icons with @cursorbeat username',
-    breadcrumbs: [],
-  };
-
   return (
-    <Layout seo={seo} path={path}>
+    <Layout path={path}>
       <IndexPageWrapper>
         <div className="indexIntro">
           <h1>
@@ -42,11 +42,11 @@ const Index = ({ path, data }) => {
             <li>
               <a
                 target="_blank"
-                href={twitterURL}
+                href={mastodonURL}
                 rel="noreferrer"
-                aria-label="Adrian Grimm's twitter profile"
+                aria-label="Adrian Grimm's Mastodon profile"
               >
-                <Twitter />
+                <Mastodon />
               </a>
             </li>            
             {/* <li>
@@ -112,11 +112,13 @@ Index.propTypes = {
 
 export default Index;
 
+export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
+
 export const INDEX_POSTS_QUERY = graphql`
   query INDEX_POSTS_QUERY {
     # all blog posts, sorted by most recent
     allMdx(
-      sort: { fields: frontmatter___date, order: DESC }
+      sort: { frontmatter: { date: DESC } }
       filter: { frontmatter: { type: { in: ["blogPost", "tutorial"] } } }
     ) {
       edges {
@@ -131,7 +133,6 @@ export const INDEX_POSTS_QUERY = graphql`
             type
           }
           excerpt(pruneLength: 300)
-          timeToRead
         }
       }
     }
@@ -148,12 +149,12 @@ export const INDEX_POSTS_QUERY = graphql`
           username
           githubURL
           linkedinURL
-          twitterURL
+          mastodonURL
         }
       }
     }
 
-    pageImg: file(relativePath:{}) {
+    pageImg: file(relativePath: { eq: "CursorBeat.svg" }) {
       publicURL # used for SEO
     }
   }

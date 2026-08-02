@@ -7,8 +7,8 @@ const MobileNavWrapper = styled.div`
     right: 0;
     height: 100vh;
     width: 100vw;
-    pointer-events: ${props => (props.isOpen ? 'auto' : 'none')};
-    opacity: ${props => (props.isOpen ? '100' : '0')};
+    pointer-events: ${props => (props.$isOpen ? 'auto' : 'none')};
+    opacity: ${props => (props.$isOpen ? '100' : '0')};
     transition: ${props => props.theme.transition};
     background-color: transparent;
     overflow-x: hidden;
@@ -21,7 +21,7 @@ const MobileNavWrapper = styled.div`
       height: 100vh;
       width: 100vw;
       transition: ${props => props.theme.transition};
-      opacity: ${props => (props.isOpen ? '100' : '0')};
+      opacity: ${props => (props.$isOpen ? '100' : '0')};
       background-color: rgba(0, 0, 0, 0.4);
       z-index: 6;
     }
@@ -36,17 +36,17 @@ const MobileNavWrapper = styled.div`
       width: 250px;
       box-shadow: -2px 0 22px #000;
       transition: ${props => props.theme.transition};
-      transform: translateX(${props => (props.isOpen ? '0' : '250px')});
+      transform: translateX(${props => (props.$isOpen ? '0' : '250px')});
       -webkit-transform: translateX(
-        ${props => (props.isOpen ? '0' : '250px')}
+        ${props => (props.$isOpen ? '0' : '250px')}
       ); /* WebKit */
       -moz-transform: translateX(
-        ${props => (props.isOpen ? '0' : '250px')}
+        ${props => (props.$isOpen ? '0' : '250px')}
       ); /* Mozilla */
       -o-transform: translateX(
-        ${props => (props.isOpen ? '0' : '250px')}
+        ${props => (props.$isOpen ? '0' : '250px')}
       ); /* Opera */
-      -ms-transform: translateX(${props => (props.isOpen ? '0' : '250px')});
+      -ms-transform: translateX(${props => (props.$isOpen ? '0' : '250px')});
       margin-bottom: 20px;
       background-color: ${props => props.theme.bgColor};
       z-index: 7;

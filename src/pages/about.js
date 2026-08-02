@@ -1,30 +1,61 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Link, graphql } from 'gatsby';
+import { graphql } from 'gatsby';
 import Layout from '../templates/layout';
+import Seo from '../utils/Seo';
 import { DefaultPageWrapper } from '../styles/pages/DefaultStyles';
-import { MDXRenderer } from 'gatsby-plugin-mdx';
+
+const buildSeo = data => ({
+  page: `about`,
+  title: 'About CursorBeat',
+  description: `${data.me.childMdx.excerpt}`,
+  url: `https://blog.cursorbeat.dev/about`,
+  imgUrl: `${data.pageImg?.publicURL ?? ''}`,
+  imgAlt: `cursorbeat logo, mastodon, github icons with @cursorbeat username`,
+  breadcrumbs: [
+    {
+      name: `About`,
+      path: `/about`,
+    },
+  ],
+});
 
 const About = ({ path, data }) => {
-  const seo = {
-    page: `about`,
-    title: 'About CursorBeat',
-    description: `${data.me.childMdx.excerpt}`,
-    url: `https://blog.cursorbeat.dev/about`,
-    imgUrl: `${data.pageImg.publicURL}`,
-    imgAlt: `cursorbeat logo, twitter, github icons with @cursorbeat username`,
-    breadcrumbs: [
-      {
-        name: `About`,
-        path: `/about`,
-      },
-    ],
-  };
+  const { frontmatter } = data.me.childMdx;
 
   return (
-    <Layout seo={seo} path={path}>
+    <Layout path={path}>
       <DefaultPageWrapper>
-        <MDXRenderer>{data.me.childMdx.body}</MDXRenderer>
+        <h1>{frontmatter.title}</h1>
+        <p>{frontmatter.miniBio}</p>
+        <ul>
+          {frontmatter.githubURL && (
+            <li>
+              <a href={frontmatter.githubURL} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </li>
+          )}
+          {frontmatter.linkedinURL && (
+            <li>
+              <a href={frontmatter.linkedinURL} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+            </li>
+          )}
+          {frontmatter.mastodonURL && (
+            <li>
+              <a href={frontmatter.mastodonURL} target="_blank" rel="noreferrer">
+                Mastodon
+              </a>
+            </li>
+          )}
+          {frontmatter.email && (
+            <li>
+              <a href={`mailto:${frontmatter.email}`}>{frontmatter.email}</a>
+            </li>
+          )}
+        </ul>
       </DefaultPageWrapper>
     </Layout>
   );
@@ -33,9 +64,11 @@ const About = ({ path, data }) => {
 About.propTypes = {
   path: PropTypes.string.isRequired,
   data: PropTypes.object.isRequired,
-}
+};
 
 export default About;
+
+export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
 
 export const ABOUT_PAGE_QUERY = graphql`
   query ABOUT_PAGE_QUERY {
@@ -48,21 +81,18 @@ export const ABOUT_PAGE_QUERY = graphql`
           lastUpdated
           name
           email
-          phone
           miniBio
-          portrait
           handle
           username
-          twitterURL
+          mastodonURL
           githubURL
           linkedinURL
         }
-        body
       }
     }
 
-    pageImg: file(relativePath:{}) {
-      publicURL # used for SEO
+    pageImg: file(relativePath: { eq: "CursorBeat.svg" }) {
+      publicURL
     }
   }
 `;

@@ -13,7 +13,7 @@ const HeaderWrapper = styled.header`
   transition: background-color ${props => props.theme.transition},
     background ${props => props.theme.transition}, box-shadow 0.3s;
   box-shadow: ${props =>
-    props.isScrolled && props.theme.bgColor === lightTheme.bgColor
+    props.$isScrolled && props.theme.bgColor === lightTheme.bgColor
       ? '0px 0px 10px #4d4d4d'
       : '0px 0px 10px #0d0d0d'};
   display: flex;

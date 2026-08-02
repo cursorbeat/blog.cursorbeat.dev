@@ -2,105 +2,75 @@ import React from 'react';
 import Layout from './layout';
 import { Link, graphql } from 'gatsby';
 import PropTypes from 'prop-types';
-import { getImage, GatsbyImage } from "gatsby-plugin-image";
-import { getSrc } from "gatsby-plugin-image"
-import Moment from 'react-moment';
-import { MDXRenderer } from 'gatsby-plugin-mdx';
+import { getImage, GatsbyImage, getSrc } from 'gatsby-plugin-image';
+import Seo from '../utils/Seo';
 import BlogAuthor from '../components/blog/BlogAuthor';
 import BlogPostPageWrapper from '../styles/blog/BlogPostStyles';
-const path = require(`path`);
-
+import { formatDate } from '../utils/formatDate';
 
 // TODO add next and previous post links
 
-const blogPost = props => {
-  const { path, data } = props;
-  const {
-    type,
+const buildSeo = data => {
+  const { type, title, slug, imageAlt } = data.mdx.frontmatter;
+  const base = {
+    page: type,
     title,
-    slug,
+    description: data.mdx.excerpt,
+    imgUrl: getSrc(data.file),
+    imgAlt: imageAlt,
+  };
+  if (type === 'blogPost') {
+    return {
+      ...base,
+      url: `https://blog.cursorbeat.dev/blog/${slug}`,
+      breadcrumbs: [
+        { name: `Blog`, path: `/blog` },
+        { name: title, path: `/blog/${slug}` },
+      ],
+    };
+  }
+  return {
+    ...base,
+    url: `https://blog.cursorbeat.dev/tutorials/${slug}`,
+    breadcrumbs: [
+      { name: `Tutorials`, path: `/tutorials` },
+      { name: title, path: `/tutorials/${slug}` },
+    ],
+  };
+};
+
+const BlogPost = ({ path, data, children }) => {
+  const {
+    title,
     subtitle,
     imageTitle,
     imageAlt,
     date,
-    tags,
   } = data.mdx.frontmatter;
 
-  // ? set SEO meta data depending on post type
-  let seo;
-  if (type === 'blogPost') {
-    seo = {
-      page: `${type}`,
-      title: `${title}`,
-      description: data.mdx.excerpt,
-      url: `https://blog.cursorbeat.dev/${slug}`,
-      imgUrl: getSrc(data.file),
-      imgAlt: imageAlt,
-      breadcrumbs: [
-        {
-          name: `Blog`,
-          path: `/blog`,
-        },
-        {
-          name: `${title}`,
-          path: `/blog/${slug}`,
-        },
-      ],
-    };
-  } else if (type === 'tutorial') {
-    seo = {
-      page: `${type}`,
-      title: `${title}`,
-      description: data.mdx.excerpt,
-      url: `https://blog.cursorbeat.dev/${slug}`,
-      imgUrl: getSrc(data.file),
-      imgAlt: imageAlt,
-      breadcrumbs: [
-        {
-          name: `Tutorials`,
-          path: `/tutorials`,
-        },
-        {
-          name: `${title}`,
-          path: `/tutorials/${slug}`,
-        },
-      ],
-    };
-  }
-
   return (
-    <Layout seo={seo} path={path} style={{ textAlign: 'left' }}>
+    <Layout path={path} style={{ textAlign: 'left' }}>
       <BlogPostPageWrapper>
         <h1>{title}</h1>
         <h2>{subtitle}</h2>
         <p className="published">
-          Published: <Moment date={date} format="MMM DD, YYYY" />
+          Published: {formatDate(date)}
         </p>
-
-        {data.mdx.timeToRead &&
-          (type === 'tutorial' ? (
-            <p>
-              Approx. {data.mdx.timeToRead + 5} minutes to
-              complete
-            </p>
-          ) : (
-            <p>{data.mdx.timeToRead} minute read</p>
-          ))}
 
         <BlogAuthor />
 
-        <GatsbyImage
-          image={getImage(data.file)}
-          className="mainpostimage"
-          style={{
-            marginBottom: '25px',
-          }}
-          alt={imageAlt}
-          title={imageTitle}
-        />
+        {data.file && (
+          <GatsbyImage
+            image={getImage(data.file)}
+            className="mainpostimage"
+            style={{ marginBottom: '25px' }}
+            alt={imageAlt}
+            title={imageTitle}
+          />
+        )}
 
         <div className="articelBody">
-          <MDXRenderer>{data.mdx.body}</MDXRenderer>
+          {children}
         </div>
 
         <div className="closing">
@@ -111,25 +81,26 @@ const blogPost = props => {
   );
 };
 
-blogPost.propTypes = {
+BlogPost.propTypes = {
   path: PropTypes.string.isRequired,
   data: PropTypes.object.isRequired,
+  children: PropTypes.node.isRequired,
 };
 
-export default blogPost;
+export default BlogPost;
+
+export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
 
 export const BLOG_POST_QUERY = graphql`
   query BLOG_POST_QUERY($slug: String!, $imgRegEx: String) {
     mdx(frontmatter: { slug: { eq: $slug } }) {
       id
       excerpt(pruneLength: 370)
-      body
-      timeToRead
       frontmatter {
         type
         title
         slug
-        subtitle    
+        subtitle
         imageTitle
         imageAlt
         date

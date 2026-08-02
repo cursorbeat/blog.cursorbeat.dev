@@ -3,30 +3,27 @@ import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
 // import Moment from 'react-moment';
 import Layout from '../templates/layout';
+import Seo from '../utils/Seo';
 import TutorialsPageWrapper from '../styles/tutorials/TutorialsPageStyles';
 import BlogListing from '../components/index/BlogListing';
 
-// TODO add `time to complete`
-// <h4>{timeToRead + 10} minutes to complete</h4>
+const buildSeo = data => ({
+  page: `tutorials`,
+  title: `Tutorials`,
+  description: `This should describe what I'm doing here...`,
+  imgUrl: `${data.pageImg.publicURL}`,
+  imgAlt: 'cursorbeat logo, mastodon, github icons with @cursorbeat username',
+  breadcrumbs: [
+    {
+      name: `Tutorials`,
+      path: `/tutorials`,
+    },
+  ],
+});
 
 const Tutorials = ({ path, data }) => {
-  const seo = {
-    page: `tutorials`,
-    title: `Tutorials`,
-    description: `This should describe what I'm doing here...`,
-    imgUrl: `${data.pageImg.publicURL}`,
-    imgAlt:
-      'cursorbeat logo, twitter, github icons with @cursorbeat username',
-    breadcrumbs: [
-      {
-        name: `Tutorials`,
-        path: `/tutorials`,
-      },
-    ],
-  };
-
   return (
-    <Layout seo={seo} path={path}>
+    <Layout path={path}>
       <TutorialsPageWrapper>
         <h1>Tutorials</h1>
         <div className="tutorialsList">
@@ -46,18 +43,18 @@ Tutorials.propTypes = {
 
 export default Tutorials;
 
+export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
+
 export const TUTORIALS_PAGE_QUERY = graphql`
   query TUTORIALS_PAGE_QUERY {
     allMdx(
       filter: { frontmatter: { type: { eq: "tutorial" } } }
-      sort: { fields: [frontmatter___date], order: DESC }
+      sort: { frontmatter: { date: DESC } }
     ) {
       edges {
         node {
           id
           excerpt(pruneLength: 400)
-          body
-          # timeToRead
           frontmatter {
             slug
             title
@@ -69,7 +66,7 @@ export const TUTORIALS_PAGE_QUERY = graphql`
       }
     }
 
-    pageImg: file(relativePath:{}) {
+    pageImg: file(relativePath: { eq: "CursorBeat.svg" }) {
       publicURL # used for SEO
     }
   }

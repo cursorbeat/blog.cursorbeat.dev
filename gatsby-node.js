@@ -1,112 +1,117 @@
 const path = require('path');
 
 exports.createPages = async ({ graphql, actions }) => {
-  const { createPage, reject } = actions;
+  const { createPage } = actions;
   const blogRes = await graphql(`
     query BLOG_POST_PAGES_QUERY {
       allMdx(
         filter: { frontmatter: { type: { eq: "blogPost" } } }
-        sort: { fields: [frontmatter___date], order: DESC }
+        sort: { frontmatter: { date: DESC } }
       ) {
-        edges {
-          node {
-            id,
-            frontmatter {
-              slug,
-              image
-            }
+        nodes {
+          id
+          internal {
+            contentFilePath
+          }
+          frontmatter {
+            slug
+            image
           }
         }
       }
     }
   `);
 
-  if (blogRes.errors) {
-    reject(blogRes.errors);
-  }
+  if (blogRes.errors) throw blogRes.errors;
 
-  const blogPostTemplate = path.resolve('./src/templates/blogPost.js');
+  const blogPostTemplate = path.resolve(`./src/templates/blogPost.js`);
 
-  await blogRes.data.allMdx.edges.forEach(({ node }) => {
+  blogRes.data.allMdx.nodes.forEach(node => {
     createPage({
       path: `blog/${node.frontmatter.slug}`,
-      component: blogPostTemplate,
+      component: `${blogPostTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
       context: {
         id: node.id,
         slug: node.frontmatter.slug,
-        // relative filepath for blogPost.js query
-        imgUrl: `content/images/blogPosts/${node.frontmatter.image}`,
         imgRegEx: `/.*(${node.frontmatter.image})$/`,
       },
     });
   });
 
-  // ============================================================
-
   const tutorialRes = await graphql(`
     {
       allMdx(
         filter: { frontmatter: { type: { eq: "tutorial" } } }
-        sort: { fields: [frontmatter___date], order: DESC }
+        sort: { frontmatter: { date: DESC } }
       ) {
-        edges {
-          node {
-            id,
-            frontmatter {
-              slug,
-              image
-            }
+        nodes {
+          id
+          internal {
+            contentFilePath
+          }
+          frontmatter {
+            slug
+            image
           }
         }
       }
     }
   `);
 
-  if (tutorialRes.errors) {
-    reject(tutorialRes.errors);
-  }
+  if (tutorialRes.errors) throw tutorialRes.errors;
 
-  // reuse blogPostTemplate from above
-  // const blogPostTemplate = path.resolve('./src/templates/blogPost.js');
-
-  tutorialRes.data.allMdx.edges.forEach(({ node }) => {
+  tutorialRes.data.allMdx.nodes.forEach(node => {
     createPage({
       path: `tutorials/${node.frontmatter.slug}`,
-      component: blogPostTemplate,
+      component: `${blogPostTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
       context: {
         id: node.id,
         slug: node.frontmatter.slug,
-        // relative filepath for blogPost.js query
-        imgUrl: `content/images/tutorials/${node.frontmatter.slug}/${node.frontmatter.image}`,
         imgRegEx: `/.*(${node.frontmatter.slug}/${node.frontmatter.image})$/`,
       },
     });
   });
 
-  return;
+  const pageRes = await graphql(`
+    {
+      allMdx(filter: { frontmatter: { type: { eq: "page" } } }) {
+        nodes {
+          id
+          internal {
+            contentFilePath
+          }
+          frontmatter {
+            slug
+          }
+        }
+      }
+    }
+  `);
+
+  if (pageRes.errors) throw pageRes.errors;
+
+  const pageTemplate = path.resolve(`./src/templates/page.js`);
+
+  pageRes.data.allMdx.nodes.forEach(node => {
+    createPage({
+      path: node.frontmatter.slug,
+      component: `${pageTemplate}?__contentFilePath=${node.internal.contentFilePath}`,
+      context: {
+        id: node.id,
+      },
+    });
+  });
 };
 
-const { createFilePath } = require(`gatsby-source-filesystem`)
+const { createFilePath } = require(`gatsby-source-filesystem`);
 exports.onCreateNode = ({ node, actions, getNode }) => {
-  const { createNodeField } = actions
+  const { createNodeField } = actions;
   if (node.internal.type === `Mdx`) {
-    const value = createFilePath({ node, getNode })
-    //const parent = getNode(node.parent);
+    const value = createFilePath({ node, getNode });
     createNodeField({
       name: `slug`,
       node,
       value,
-      //value: `/${parent.sourceInstanceName}/${parent.name}`,
-    })
+    });
   }
 };
-
-exports.onCreateWebpackConfig = ({ actions }) => {
-  actions.setWebpackConfig({
-   resolve: {
-      fallback: {
-        path: require.resolve('path-browserify'),
-      },
-    },
-  })
-}

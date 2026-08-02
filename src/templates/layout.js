@@ -1,7 +1,6 @@
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useContext, useState } from 'react';
 import { ThemeContext } from '../utils';
 import { ThemeProvider } from 'styled-components';
-import Head from '../utils/Helmet';
 import PropTypes from 'prop-types';
 
 import { LayoutWrapper } from '../styles/layout/LayoutStyles';
@@ -10,30 +9,19 @@ import ThemeToggleBtn from '../components/layout/ThemeToggleBtn';
 import Footer from '../components/layout/Footer';
 import MobileNav from '../components/layout/MobileNav';
 
-const Layout = ({ children, seo, path }) => {
+const Layout = ({ children, path }) => {
   // subscribes to value from ../utils/ThemeContext.js and
   // gives current theme to styled-components <ThemeProvider>
   const theme = useContext(ThemeContext);
-  let [mobileNavIsOpen, toggleMobileNav] = useState(false);
+  const [mobileNavIsOpen, toggleMobileNav] = useState(false);
 
   const mobileNavAction = () => {
-    toggleMobileNav(
-      mobileNavIsOpen ? (mobileNavIsOpen = false) : (mobileNavIsOpen = true)
-    );
+    toggleMobileNav(prev => !prev);
   };
-
-  // adds smooth scrolling
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // eslint-disable-next-line global-require
-      require('smooth-scroll')('a[href*="#"]');
-    }
-  });
 
   return (
     <ThemeProvider theme={theme.currentTheme}>
       <LayoutWrapper>
-        <Head seo={seo} />
         <div style={{ position: 'absolute', top: '0', zIndex: '1' }}>
           <Header />
           <MobileNav
@@ -52,9 +40,8 @@ const Layout = ({ children, seo, path }) => {
 };
 
 Layout.propTypes = {
-  path: PropTypes.string.isRequired,
-  children: PropTypes.object.isRequired,
-  seo: PropTypes.object.isRequired,
+  path: PropTypes.string,
+  children: PropTypes.node.isRequired,
 };
 
 export default Layout;

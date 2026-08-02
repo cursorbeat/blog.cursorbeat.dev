@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'gatsby';
 import styled from 'styled-components';
 import Layout from '../templates/layout';
+import Seo from '../utils/Seo';
 
 const NotFoundWrapper = styled.div`
   /* text-align: center; */
@@ -23,18 +24,19 @@ const NotFoundWrapper = styled.div`
   }
 `;
 
-const NotFound = props => {
-  const seo = {
-    page: `404`,
-    title: 'Page Not Found',
-    description: `Oops, You've hit a route that doesn't exist!`,
-    url: `https://blog.cursorbeat.dev`,
-    imgUrl: ``,
-    breadcrumbs: [],
-  };
+const seo404 = {
+  page: `404`,
+  title: 'Page Not Found',
+  description: `Oops, You've hit a route that doesn't exist!`,
+  url: `https://blog.cursorbeat.dev`,
+  imgUrl: ``,
+  imgAlt: ``,
+  breadcrumbs: [],
+};
 
+const NotFound = () => {
   return (
-    <Layout seo={seo}>
+    <Layout>
       <NotFoundWrapper>
         <div>
           <h1>
@@ -51,3 +53,5 @@ const NotFound = props => {
 };
 
 export default NotFound;
+
+export const Head = () => <Seo seo={seo404} />;

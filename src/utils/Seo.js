@@ -1,11 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Helmet } from 'react-helmet';
 import { useStaticQuery, graphql } from 'gatsby';
 
-const Head = ({ seo }) => {
+const Seo = ({ seo }) => {
   const data = useStaticQuery(graphql`
-    query HELMET_QUERY {
+    query SEO_QUERY {
       me: file(relativePath: { eq: "me.md" }) {
         childMdx {
           frontmatter {
@@ -14,7 +13,7 @@ const Head = ({ seo }) => {
             phone
             url
             handle
-            twitterURL
+            mastodonURL
             linkedinURL
           }
         }
@@ -26,9 +25,7 @@ const Head = ({ seo }) => {
     miniBio,
     email,
     url,
-    handle,
-    username,
-    twitterURL,
+    mastodonURL,
     linkedinURL,
   } = data.me.childMdx.frontmatter;
 
@@ -41,21 +38,17 @@ const Head = ({ seo }) => {
     };
   });
 
+  const pageTitle = seo.title ? `${seo.title} | CursorBeat` : 'CursorBeat';
+  const ogTitle = seo.title ? `${seo.title} | CursorBeat.dev Blog` : 'CursorBeat.dev Blog';
+
   return (
-    <Helmet>
-      <title>
-        {seo.title && `${seo.title} | `} CursorBeat
-      </title>
-      <meta name="Description" content={seo.description} />
+    <>
+      <title>{pageTitle}</title>
       <meta name="description" content={seo.description} />
-      />
+      <link rel="me" href={mastodonURL} />
 
       {/* Open Graph meta tags */}
-      <meta
-        property="og:title"
-        content={`${seo.title &&
-          seo.title + ' | '}CursorBeat.dev Blog`}
-      />
+      <meta property="og:title" content={ogTitle} />
       <meta property="og:description" content={seo.description} />
       <meta property="og:url" content={seo.url} />
       <meta property="og:image" content={`${url}${seo.imgUrl}`} />
@@ -68,18 +61,12 @@ const Head = ({ seo }) => {
         }
       />
 
-      {/* Twitter meta tags */}
+      {/* Twitter Card meta tags */}
       <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:site" content={handle} />
-      <meta property="twitter:creator" content={handle} />
-      <meta
-        property="twitter:title"
-        content={`${seo.title &&
-          seo.title + ' | '}CursorBeat.dev Blog`}
-      />
+      <meta property="twitter:title" content={ogTitle} />
       <meta property="twitter:description" content={seo.description} />
       <meta property="twitter:image" content={`${url}${seo.imgUrl}`} />
-      <meta property="twitter:image:alt" content={seo.imageAlt} />
+      <meta property="twitter:image:alt" content={seo.imgAlt} />
 
       {/* Person Schema.org markup */}
       <script type="application/ld+json">
@@ -97,14 +84,13 @@ const Head = ({ seo }) => {
           nationality: 'Germany',
           url: `${url}`,
           sameAs: [
-            `${twitterURL}`,
+            `${mastodonURL}`,
             `${linkedinURL}`,
           ],
         })}
       </script>
 
-      {/* Breadcrumbs Schema.org markup.
-          only appears on non-index pages */}
+      {/* Breadcrumbs Schema.org markup — only on non-index pages */}
       {seo.page !== 'index' && (
         <script type="application/ld+json">
           {JSON.stringify({
@@ -114,13 +100,12 @@ const Head = ({ seo }) => {
           })}
         </script>
       )}
-
-    </Helmet>
+    </>
   );
 };
 
-Head.propTypes = {
+Seo.propTypes = {
   seo: PropTypes.object.isRequired,
 };
 
-export default Head;
+export default Seo;

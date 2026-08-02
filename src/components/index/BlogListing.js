@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'gatsby';
-import Moment from 'react-moment';
 import PropTypes from 'prop-types';
 import BlogListWrapper from '../../styles/index/BlogListingStyles';
 import RightArrow from '../../images/svg/RightArrowSVG';
+import { formatDate } from '../../utils/formatDate';
 
 const BlogListing = ({ data }) => {
   const { frontmatter, excerpt } = data;
@@ -26,11 +26,9 @@ const BlogListing = ({ data }) => {
           {frontmatter.type === 'tutorial' && '[Tutorial]: '}
           {frontmatter.title}
         </h2>
-        <h5>
-          {frontmatter.subtitle}
-        </h5>
+        <h5>{frontmatter.subtitle}</h5>
         <p className="publishDate">
-          Published: <Moment date={frontmatter.date} format="MMMM DD, YYYY" />
+          Published: {formatDate(frontmatter.date)}
         </p>
         <p>{excerpt}</p>
         <ul>
@@ -41,14 +39,6 @@ const BlogListing = ({ data }) => {
               </li>
             ))}
         </ul>
-        <div className="timeToRead">
-        {data.timeToRead &&
-          (frontmatter.type === 'tutorial' ? (
-            <span>Approx. {data.timeToRead + 5} minutes to complete</span>
-          ) : (
-            <span>{data.timeToRead} minute read</span>
-          ))}
-        </div>
         <div className="readMore">
           <p>Read More</p>
           <RightArrow />

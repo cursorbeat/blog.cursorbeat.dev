@@ -6,7 +6,7 @@ import Hamburger from './Hamburger';
 
 const MobileNav = ({ mobileNavIsOpen, action }) => {
   return (
-    <MobileNavWrapper isOpen={mobileNavIsOpen}>
+    <MobileNavWrapper $isOpen={mobileNavIsOpen}>
       <Hamburger mobileNavIsOpen={mobileNavIsOpen} action={action} />
 
       <div className="mobileNav">

@@ -13,7 +13,7 @@ const Header = () => {
   let isScrolled = useScrollListener();
 
   return (
-    <HeaderWrapper isScrolled={isScrolled}>
+    <HeaderWrapper $isScrolled={isScrolled}>
       <div className="navContainer">
         <div id="logo">
           <Link className="logo" to="/">

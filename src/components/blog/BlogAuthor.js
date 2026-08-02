@@ -14,7 +14,6 @@ const BlogAuthor = () => {
             portrait
             email
             handle
-            twitterURL
             githubURL
             linkedinURL
           }

@@ -3,7 +3,7 @@ lastUpdated: "2019-10-01"
 title: "Impressum"
 email: "cursorbeat-blog@adrian-grimm.net"
 url: "https://blog.cursorbeat.dev"
-slug: "cursorbeat-blog-impressum"
+slug: "impressum"
 subtitle: "Legal Disclosure, Terms and conditions and Disclaimer"
 date: "2019-10-01T00:00:00-07:00"
 tags:

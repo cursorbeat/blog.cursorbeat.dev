@@ -1,12 +1,11 @@
 import React from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
-import { GatsbyImage } from "gatsby-plugin-image";
+import { GatsbyImage } from 'gatsby-plugin-image';
 import FooterWrapper from '../../styles/layout/FooterStyles';
 
 import gatsbyImg from '../../images/tech-icons/Gatsby_Monogram.svg';
 import javascriptImg from '../../images/tech-icons/javascript.svg';
 import mdxImg from '../../images/tech-icons/mdx.svg';
-import travisImg from '../../images/tech-icons/travis-ci.svg';
 import reactImg from '../../images/tech-icons/react.svg';
 
 const Footer = ({ path }) => {
@@ -32,7 +31,7 @@ const Footer = ({ path }) => {
     }
   `);
 
-  const { email, handle, url } = data.me.childMdx.frontmatter;
+  const { email } = data.me.childMdx.frontmatter;
   const images = [
     {
       img: javascriptImg,
@@ -64,12 +63,6 @@ const Footer = ({ path }) => {
       title: 'MDX',
       alt: 'mdx logo',
     },
-    {
-      img: travisImg,
-      url: 'https://travis-ci.com/',
-      title: 'Travis-CI',
-      alt: 'Travis-CI logo',
-    },
   ];
 
   return (
@@ -80,13 +73,13 @@ const Footer = ({ path }) => {
         <br />
       </span>
       <div className="stackIcons">
-        <span>Blog is build with:</span>
+        <span>Blog is built with:</span>
         <ul>
           {images.map((m, i) => {
             const { img, url, title, alt } = m;
             return (
               <li key={i}>
-                <a href={url} target="_blank" rel="noopener" aria-label={title}>
+                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={title}>
                   {title === 'styled-components' ? (
                     <GatsbyImage
                       image={img}
@@ -103,7 +96,11 @@ const Footer = ({ path }) => {
           })}
         </ul>
       </div>
-      <span><a href={`/rss.xml`}>RSS-Feed</a> | <a href={`/sitemap.xml`}>Sitemap</a> | <a href={`/impressum`}>Impressum</a></span>
+      <span>
+        <a href={`/rss.xml`}>RSS-Feed</a> |{' '}
+        <a href={`/sitemap-index.xml`}>Sitemap</a> |{' '}
+        <a href={`/impressum`}>Impressum</a>
+      </span>
     </FooterWrapper>
   );
 };
