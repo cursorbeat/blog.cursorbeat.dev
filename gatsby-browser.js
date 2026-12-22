@@ -1,5 +1,4 @@
 import React from 'react';
-import ThemeContextWrapper from './src/utils/ThemeContext';
 import FilterContextWrapper from './src/utils/FiltersContext';
 import { MDXProvider } from '@mdx-js/react';
 
@@ -11,9 +10,7 @@ import '@fontsource/open-sans/latin-400.css';
 require('prismjs/themes/prism-tomorrow.css');
 
 export const wrapRootElement = ({ element }) => (
-  <ThemeContextWrapper>
-    <FilterContextWrapper>
-      <MDXProvider>{element}</MDXProvider>
-    </FilterContextWrapper>
-  </ThemeContextWrapper>
+  <FilterContextWrapper>
+    <MDXProvider>{element}</MDXProvider>
+  </FilterContextWrapper>
 );

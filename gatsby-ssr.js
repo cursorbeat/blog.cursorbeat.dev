@@ -1,12 +1,21 @@
 import React from 'react';
-import ThemeContextWrapper from './src/utils/ThemeContext';
 import FilterContextWrapper from './src/utils/FiltersContext';
 import { MDXProvider } from '@mdx-js/react';
+import { themeCss } from './src/styles/layout/__themes';
+import { initThemeScript } from './src/utils/theme';
+
+export const onRenderBody = ({ setHeadComponents }) => {
+  setHeadComponents([
+    <style key="theme-css" dangerouslySetInnerHTML={{ __html: themeCss }} />,
+    <script
+      key="theme-init"
+      dangerouslySetInnerHTML={{ __html: initThemeScript }}
+    />,
+  ]);
+};
 
 export const wrapRootElement = ({ element }) => (
-  <ThemeContextWrapper>
-    <FilterContextWrapper>
-      <MDXProvider>{element}</MDXProvider>
-    </FilterContextWrapper>
-  </ThemeContextWrapper>
+  <FilterContextWrapper>
+    <MDXProvider>{element}</MDXProvider>
+  </FilterContextWrapper>
 );

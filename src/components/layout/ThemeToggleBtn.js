@@ -1,14 +1,12 @@
-import React, { useContext } from 'react';
-import { ThemeContext } from '../../utils';
+import React from 'react';
+import { toggleTheme } from '../../utils/theme';
 import lightbulbIcon from '../../images/lightbulb.svg';
 
 const ThemeToggleBtn = () => {
-  const themeData = useContext(ThemeContext);
-
   return (
     <button
       id="themeToggleBtn"
-      onClick={themeData.toggleTheme}
+      onClick={toggleTheme}
       aria-label="toggle dark and light theme"
     >
       <img src={lightbulbIcon} alt="lightbulb icon" />

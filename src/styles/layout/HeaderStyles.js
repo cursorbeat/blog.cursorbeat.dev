@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { lightTheme } from '../../styles/layout/__themes';
 
 const HeaderWrapper = styled.header`
   position: fixed;
@@ -12,10 +11,8 @@ const HeaderWrapper = styled.header`
   background: ${props => { return props.theme.bgColor; }};
   transition: background-color ${props => props.theme.transition},
     background ${props => props.theme.transition}, box-shadow 0.3s;
-  box-shadow: ${props =>
-    props.$isScrolled && props.theme.bgColor === lightTheme.bgColor
-      ? '0px 0px 10px #4d4d4d'
-      : '0px 0px 10px #0d0d0d'};
+  box-shadow: 0px 0px 10px
+    ${props => (props.$isScrolled ? props.theme.scrolledShadow : '#0d0d0d')};
   display: flex;
   justify-content: center;
 
