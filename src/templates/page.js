@@ -21,7 +21,7 @@ const buildSeo = data => ({
 });
 
 const Page = ({ path, data, children }) => {
-  const { frontmatter, excerpt } = data.mdx;
+  const { frontmatter } = data.mdx;
 
   return (
     <Layout path={path}>

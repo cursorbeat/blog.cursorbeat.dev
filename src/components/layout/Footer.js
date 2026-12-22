@@ -8,7 +8,7 @@ import javascriptImg from '../../images/tech-icons/javascript.svg';
 import mdxImg from '../../images/tech-icons/mdx.svg';
 import reactImg from '../../images/tech-icons/react.svg';
 
-const Footer = ({ path }) => {
+const Footer = () => {
   const data = useStaticQuery(graphql`
     query {
       me: file(relativePath: { eq: "me.md" }) {

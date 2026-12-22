@@ -62,7 +62,7 @@ module.exports = {
       options: {
         name: `src-images`,
         path: path.join(__dirname, `src`, `images`),
-        ignore: [`**/\.*`],
+        ignore: [`**/.*`],
       },
     },
     {
@@ -70,7 +70,7 @@ module.exports = {
       options: {
         name: `content`,
         path: path.join(__dirname, `content`),
-        ignore: [`**/\.*`],
+        ignore: [`**/.*`],
       },
     },
     {
@@ -78,7 +78,7 @@ module.exports = {
       options: {
         name: `static-images`,
         path: path.join(__dirname, `static`, `content`, `images`),
-        ignore: [`**/\.*`],
+        ignore: [`**/.*`],
       },
     },
     {

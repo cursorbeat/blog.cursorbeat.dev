@@ -1,4 +1,4 @@
-import { MDXProvider } from "@mdx-js/react"
+//import { MDXProvider } from "@mdx-js/react"
 
 //const MyH1 = props => <h1 style={{ color: "tomato" }} {...props} />
 //const MyParagraph = props => <p style={{ fontSize: "18px", lineHeight: 1.6 }} />

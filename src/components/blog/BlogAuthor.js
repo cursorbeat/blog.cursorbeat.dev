@@ -31,9 +31,6 @@ const BlogAuthor = () => {
   const {
     name,
     miniBio,
-    portrait,
-    email,
-    handle,
   } = myData.me.childMdx.frontmatter;
 
   return (

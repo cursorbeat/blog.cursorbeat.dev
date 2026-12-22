@@ -1,6 +1,6 @@
 import React from 'react';
 import Layout from './layout';
-import { Link, graphql } from 'gatsby';
+import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
 import { getImage, GatsbyImage, getSrc } from 'gatsby-plugin-image';
 import Seo from '../utils/Seo';

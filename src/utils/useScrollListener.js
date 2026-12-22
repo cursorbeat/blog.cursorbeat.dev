@@ -16,7 +16,7 @@ const useScrollListener = px => {
   };
 
   useEffect(() => {
-    if (typeof window !== undefined) {
+    if (typeof window !== 'undefined') {
       window.addEventListener('scroll', _handleScroll);
 
       return () => {

@@ -27,7 +27,7 @@ const NotFoundWrapper = styled.div`
 const seo404 = {
   page: `404`,
   title: 'Page Not Found',
-  description: `Oops, You've hit a route that doesn't exist!`,
+  description: `Oops, You&apos;ve hit a route that doesn&apos;t exist!`,
   url: `https://blog.cursorbeat.dev`,
   imgUrl: ``,
   imgAlt: ``,
@@ -44,7 +44,7 @@ const NotFound = () => {
             <br />
             much sorry.
           </h1>
-          <h3>You've hit a route that doesn't exist!</h3>
+          <h3>You&apos;ve hit a route that doesn&apos;t exist!</h3>
           <Link to="/">Go back to Home page</Link>
         </div>
       </NotFoundWrapper>

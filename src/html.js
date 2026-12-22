@@ -24,7 +24,7 @@ export default class HTML extends React.Component {
           {this.props.postBodyComponents}
           <noscript>
             This website works best when you have Javascript
-            turned on. You've got it turned off! Flip the switch for the best
+            turned on. You&apos;ve got it turned off! Flip the switch for the best
             experience.
           </noscript>
         </body>

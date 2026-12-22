@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, graphql } from 'gatsby';
+import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
 import Layout from '../templates/layout';
 import Seo from '../utils/Seo';
@@ -7,7 +7,6 @@ import { IndexPageWrapper } from '../styles/index/IndexStyles';
 import BlogListing from '../components/index/BlogListing';
 
 import Mastodon from '../images/svg/MastodonSVG';
-import Instagram from '../images/svg/InstagramSVG';
 import Linkedin from '../images/svg/LinkedinSVG';
 import Github from '../images/svg/GithubSVG';
 import Arrow from '../images/svg/DownArrowSVG';
@@ -24,7 +23,6 @@ const buildSeo = data => ({
 
 const Index = ({ path, data }) => {
   const {
-    miniBio,
     mastodonURL,
     githubURL,
     linkedinURL,
