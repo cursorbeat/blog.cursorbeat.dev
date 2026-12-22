@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://blog.cursorbeat.dev/sitemap-index.xml
+Host: https://blog.cursorbeat.dev
