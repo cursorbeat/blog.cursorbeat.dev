@@ -2035,6 +2035,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource/montserrat@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/montserrat@npm:5.3.1"
+  checksum: 10c0/f387b8edcb60d7b969c7ac4fcac3e3f2a6738e9bbd860aa50806ee805866993c272a07cc931558a31e79c5ff6bf5f65c67292a01c28a2a8942852532987ddef9
+  languageName: node
+  linkType: hard
+
+"@fontsource/open-sans@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/open-sans@npm:5.3.1"
+  checksum: 10c0/becfbf6bf063b92542f7b5b6cf3bd3fd5fab535f5c69004a7636d09193597df9f0ac5ed0b30d3cf4f1b2a6390d30d9bee71978946390b923837708b35ffc7fad
+  languageName: node
+  linkType: hard
+
 "@gatsbyjs/parcel-namer-relative-to-cwd@npm:2.16.1":
   version: 2.16.1
   resolution: "@gatsbyjs/parcel-namer-relative-to-cwd@npm:2.16.1"
@@ -6448,17 +6462,17 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.29.21"
     "@eslint/js": "npm:^9.0.0"
+    "@fontsource/montserrat": "npm:^5.3.1"
+    "@fontsource/open-sans": "npm:^5.3.1"
     "@mdx-js/react": "npm:^3.1.1"
     babel-plugin-styled-components: "npm:^2.4.0"
     babel-preset-gatsby: "npm:^3.16.1"
-    dotenv: "npm:^18.0.10"
     eslint: "npm:^9.0.0"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-react: "npm:^7.34.0"
     gatsby: "npm:^5.16.2"
     gatsby-plugin-feed: "npm:^5.16.1"
     gatsby-plugin-image: "npm:^3.16.1"
-    gatsby-plugin-lodash: "npm:^6.16.1"
     gatsby-plugin-manifest: "npm:^5.17.0"
     gatsby-plugin-mdx: "npm:^5.16.1"
     gatsby-plugin-offline: "npm:^6.16.1"
@@ -6473,7 +6487,6 @@ __metadata:
     gatsby-transformer-sharp: "npm:^5.16.1"
     gh-pages: "npm:^6.3.0"
     globals: "npm:^16.0.0"
-    lodash: "npm:^4.18.1"
     prettier: "npm:^3.10.3"
     prismjs: "npm:^1.30.0"
     prop-types: "npm:^15.8.1"
@@ -6924,15 +6937,6 @@ __metadata:
   version: 5.1.0
   resolution: "dotenv-expand@npm:5.1.0"
   checksum: 10c0/24ac633de853ef474d0421cc639328b7134109c8dc2baaa5e3afb7495af5e9237136d7e6971e55668e4dce915487eb140967cdd2b3e99aa439e0f6bf8b56faeb
-  languageName: node
-  linkType: hard
-
-"dotenv@npm:^18.0.10":
-  version: 18.0.10
-  resolution: "dotenv@npm:18.0.10"
-  bin:
-    dotenv: dist/cli.cjs
-  checksum: 10c0/f07945aeb35f78fe54495025fb10c155cbefa15bdd04a4063aba8519d2756c647ce43f3e0cacbab1e5a7200376f740cbe3e4e7432571ecf4d99eeade7c1dd3a7
   languageName: node
   linkType: hard
 
@@ -8891,19 +8895,6 @@ __metadata:
     gatsby-source-filesystem:
       optional: true
   checksum: 10c0/340ee8aad8858a9f680b3d19c28eadf51739d153b582511ff594c7f70b03aa332395859f427336932e9e2722dc7d28976e8f08dba7644a3f447c1d4973801e6c
-  languageName: node
-  linkType: hard
-
-"gatsby-plugin-lodash@npm:^6.16.1":
-  version: 6.16.1
-  resolution: "gatsby-plugin-lodash@npm:6.16.1"
-  dependencies:
-    "@babel/runtime": "npm:^7.20.13"
-    "@sigmacomputing/babel-plugin-lodash": "npm:^3.3.5"
-    lodash-webpack-plugin: "npm:^0.11.6"
-  peerDependencies:
-    gatsby: ^5.0.0-next
-  checksum: 10c0/aa4e68e71c24d6d19675d8a0b521cbc8f56dca94a2a750b8f56d78f9196d0aecf8fdc41065641567e950e6c1db89247f3ca09bde54d7b94ceed718956f54d61b
   languageName: node
   linkType: hard
 
@@ -11557,17 +11548,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash-webpack-plugin@npm:^0.11.6":
-  version: 0.11.6
-  resolution: "lodash-webpack-plugin@npm:0.11.6"
-  dependencies:
-    lodash: "npm:^4.17.20"
-  peerDependencies:
-    webpack: ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.1.0
-  checksum: 10c0/aa7535fafc361b0e5b29eb10b5fe54d1d4011998a315e88a34f2c852a83b4062405bca5dfe98aa97d09c9a4e250cb578f656980e9769a72589f0949795456310
-  languageName: node
-  linkType: hard
-
 "lodash._reinterpolate@npm:^3.0.0":
   version: 3.0.0
   resolution: "lodash._reinterpolate@npm:3.0.0"
@@ -11685,7 +11665,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash@npm:^4.13.1, lodash@npm:^4.17.10, lodash@npm:^4.17.15, lodash@npm:^4.17.19, lodash@npm:^4.17.20, lodash@npm:^4.17.21, lodash@npm:^4.18.1":
+"lodash@npm:^4.13.1, lodash@npm:^4.17.10, lodash@npm:^4.17.15, lodash@npm:^4.17.19, lodash@npm:^4.17.20, lodash@npm:^4.17.21":
   version: 4.18.1
   resolution: "lodash@npm:4.18.1"
   checksum: 10c0/757228fc68805c59789e82185135cf85f05d0b2d3d54631d680ca79ec21944ec8314d4533639a14b8bcfbd97a517e78960933041a5af17ecb693ec6eecb99a27

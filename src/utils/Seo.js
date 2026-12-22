@@ -2,6 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { useStaticQuery, graphql } from 'gatsby';
 
+// shown by apps when a link is shared, for pages without their own image
+// (most apps do not display SVGs)
+const DEFAULT_IMG = '/content/images/link-preview.jpg';
+
 const Seo = ({ seo }) => {
   const data = useStaticQuery(graphql`
     query SEO_QUERY {
@@ -41,17 +45,23 @@ const Seo = ({ seo }) => {
   const pageTitle = seo.title ? `${seo.title} | CursorBeat` : 'CursorBeat';
   const ogTitle = seo.title ? `${seo.title} | CursorBeat.dev Blog` : 'CursorBeat.dev Blog';
 
+  // same form as in the sitemap: always with a trailing slash
+  const canonicalUrl = `${seo.url.replace(/\/+$/, '')}/`;
+
+  const imgUrl = `${url}${seo.imgUrl || DEFAULT_IMG}`;
+
   return (
     <>
       <title>{pageTitle}</title>
       <meta name="description" content={seo.description} />
+      {seo.page !== '404' && <link rel="canonical" href={canonicalUrl} />}
       <link rel="me" href={mastodonURL} />
 
       {/* Open Graph meta tags */}
       <meta property="og:title" content={ogTitle} />
       <meta property="og:description" content={seo.description} />
-      <meta property="og:url" content={seo.url} />
-      <meta property="og:image" content={`${url}${seo.imgUrl}`} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:image" content={imgUrl} />
       <meta
         property="og:type"
         content={
@@ -65,7 +75,7 @@ const Seo = ({ seo }) => {
       <meta property="twitter:card" content="summary_large_image" />
       <meta property="twitter:title" content={ogTitle} />
       <meta property="twitter:description" content={seo.description} />
-      <meta property="twitter:image" content={`${url}${seo.imgUrl}`} />
+      <meta property="twitter:image" content={imgUrl} />
       <meta property="twitter:image:alt" content={seo.imgAlt} />
 
       {/* Person Schema.org markup */}

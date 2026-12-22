@@ -7,11 +7,11 @@ import Seo from '../utils/Seo';
 import TutorialsPageWrapper from '../styles/tutorials/TutorialsPageStyles';
 import BlogListing from '../components/index/BlogListing';
 
-const buildSeo = data => ({
+const buildSeo = () => ({
   page: `tutorials`,
   title: `Tutorials`,
   description: `This should describe what I'm doing here...`,
-  imgUrl: `${data.pageImg.publicURL}`,
+  url: `https://blog.cursorbeat.dev/tutorials`,
   imgAlt: 'cursorbeat logo, mastodon, github icons with @cursorbeat username',
   breadcrumbs: [
     {
@@ -43,7 +43,7 @@ Tutorials.propTypes = {
 
 export default Tutorials;
 
-export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
+export const Head = () => <Seo seo={buildSeo()} />;
 
 export const TUTORIALS_PAGE_QUERY = graphql`
   query TUTORIALS_PAGE_QUERY {
@@ -64,10 +64,6 @@ export const TUTORIALS_PAGE_QUERY = graphql`
           }
         }
       }
-    }
-
-    pageImg: file(relativePath: { eq: "CursorBeat.svg" }) {
-      publicURL # used for SEO
     }
   }
 `;

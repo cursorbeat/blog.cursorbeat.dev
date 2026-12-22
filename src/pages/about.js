@@ -10,7 +10,6 @@ const buildSeo = data => ({
   title: 'About CursorBeat',
   description: `${data.me.childMdx.excerpt}`,
   url: `https://blog.cursorbeat.dev/about`,
-  imgUrl: `${data.pageImg?.publicURL ?? ''}`,
   imgAlt: `cursorbeat logo, mastodon, github icons with @cursorbeat username`,
   breadcrumbs: [
     {
@@ -91,8 +90,5 @@ export const ABOUT_PAGE_QUERY = graphql`
       }
     }
 
-    pageImg: file(relativePath: { eq: "CursorBeat.svg" }) {
-      publicURL
-    }
   }
 `;

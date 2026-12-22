@@ -16,7 +16,6 @@ const buildSeo = data => ({
   title: '',
   description: `${data.me.childMdx.frontmatter.miniBio}`,
   url: `https://blog.cursorbeat.dev/`,
-  imgUrl: `${data.pageImg.publicURL}`,
   imgAlt: 'cursorbeat logo, mastodon, github icons with @cursorbeat username',
   breadcrumbs: [],
 });
@@ -150,10 +149,6 @@ export const INDEX_POSTS_QUERY = graphql`
           mastodonURL
         }
       }
-    }
-
-    pageImg: file(relativePath: { eq: "CursorBeat.svg" }) {
-      publicURL # used for SEO
     }
   }
 `;

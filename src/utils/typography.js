@@ -5,16 +5,7 @@ const typography = new Typography({
   baseLineHeight: '1.666',
   headerFontFamily: ['Montserrat', 'sans-serif'],
   bodyFontFamily: ['Open Sans', 'sans-serif'],
-  googleFonts: [
-    {
-      name: 'Montserrat',
-      styles: ['800', '400'],
-    },
-    {
-      name: 'Open Sans',
-      styles: ['400', '300', '200'],
-    },
-  ],
+  // the font files are self-hosted, see gatsby-browser.js
 });
 
 export default typography;

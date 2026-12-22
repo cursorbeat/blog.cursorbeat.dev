@@ -10,7 +10,6 @@ const buildSeo = data => ({
   title: data.mdx.frontmatter.title,
   description: data.mdx.excerpt,
   url: `https://blog.cursorbeat.dev/${data.mdx.frontmatter.slug}`,
-  imgUrl: ``,
   imgAlt: `cursorbeat logo`,
   breadcrumbs: [
     {
