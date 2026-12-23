@@ -101,7 +101,6 @@ module.exports = {
         output: `/`,
       },
     },
-    `gatsby-plugin-offline`,
     {
       resolve: `gatsby-plugin-feed`,
       options: {

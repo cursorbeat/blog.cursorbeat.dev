@@ -11,7 +11,7 @@ import reactImg from '../../images/tech-icons/react.svg';
 const Footer = () => {
   const data = useStaticQuery(graphql`
     query {
-      me: file(relativePath: { eq: "me.md" }) {
+      me: file(relativePath: { eq: "about.md" }) {
         childMdx {
           frontmatter {
             url
@@ -99,7 +99,8 @@ const Footer = () => {
       <span>
         <a href={`/rss.xml`}>RSS-Feed</a> |{' '}
         <a href={`/sitemap-index.xml`}>Sitemap</a> |{' '}
-        <a href={`/impressum`}>Impressum</a>
+        <a href={`/impressum`}>Impressum</a> |{' '}
+        <a href={`/privacy`}>Privacy</a>
       </span>
     </FooterWrapper>
   );

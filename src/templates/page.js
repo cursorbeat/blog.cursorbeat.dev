@@ -8,7 +8,7 @@ import { DefaultPageWrapper } from '../styles/pages/DefaultStyles';
 const buildSeo = data => ({
   page: data.mdx.frontmatter.type || `page`,
   title: data.mdx.frontmatter.title,
-  description: data.mdx.excerpt,
+  description: data.mdx.frontmatter.description || data.mdx.excerpt,
   url: `https://blog.cursorbeat.dev/${data.mdx.frontmatter.slug}`,
   imgAlt: `cursorbeat logo`,
   breadcrumbs: [
@@ -51,6 +51,7 @@ export const PAGE_QUERY = graphql`
       frontmatter {
         title
         subtitle
+        description
         slug
         type
         lastUpdated

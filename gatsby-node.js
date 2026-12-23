@@ -101,6 +101,33 @@ exports.createPages = async ({ graphql, actions }) => {
       },
     });
   });
+
+  // about page, the text is in content/about.md
+  const aboutRes = await graphql(`
+    {
+      file(relativePath: { eq: "about.md" }) {
+        childMdx {
+          id
+          internal {
+            contentFilePath
+          }
+        }
+      }
+    }
+  `);
+
+  if (aboutRes.errors) throw aboutRes.errors;
+
+  const about = aboutRes.data.file.childMdx;
+  const aboutTemplate = path.resolve(`./src/templates/about.js`);
+
+  createPage({
+    path: `about`,
+    component: `${aboutTemplate}?__contentFilePath=${about.internal.contentFilePath}`,
+    context: {
+      id: about.id,
+    },
+  });
 };
 
 const { createFilePath } = require(`gatsby-source-filesystem`);

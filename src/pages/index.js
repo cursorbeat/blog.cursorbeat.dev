@@ -14,7 +14,7 @@ import Arrow from '../images/svg/DownArrowSVG';
 const buildSeo = data => ({
   page: `index`,
   title: '',
-  description: `${data.me.childMdx.frontmatter.miniBio}`,
+  description: `${data.me.childMdx.frontmatter.tagline}`,
   url: `https://blog.cursorbeat.dev/`,
   imgAlt: 'cursorbeat logo, mastodon, github icons with @cursorbeat username',
   breadcrumbs: [],
@@ -135,14 +135,14 @@ export const INDEX_POSTS_QUERY = graphql`
     }
 
     # social links from about markdown file
-    me: file(relativePath: { eq: "me.md" }) {
+    me: file(relativePath: { eq: "about.md" }) {
       childMdx {
         id
         frontmatter {
           email
           phone
           handle
-          miniBio
+          tagline
           username
           githubURL
           linkedinURL

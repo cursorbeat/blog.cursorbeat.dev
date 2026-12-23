@@ -5,12 +5,12 @@ import { GatsbyImage } from "gatsby-plugin-image";
 const BlogAuthor = () => {
   const myData = useStaticQuery(graphql`
     query {
-      me: file(relativePath: { eq: "me.md" }) {
+      me: file(relativePath: { eq: "about.md" }) {
         childMdx {
           id
           frontmatter {
             name
-            miniBio
+            tagline
             portrait
             email
             handle
@@ -30,7 +30,7 @@ const BlogAuthor = () => {
 
   const {
     name,
-    miniBio,
+    tagline,
   } = myData.me.childMdx.frontmatter;
 
   return (
@@ -49,7 +49,7 @@ const BlogAuthor = () => {
       </div>
       <div className="myInfo">
         <h3>By: {name}</h3>
-        <p>{miniBio}</p>
+        <p>{tagline}</p>
       </div>
     </div>
   );
