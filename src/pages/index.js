@@ -111,6 +111,10 @@ export default Index;
 
 export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
 
+Head.propTypes = {
+  data: PropTypes.object.isRequired,
+};
+
 export const INDEX_POSTS_QUERY = graphql`
   query INDEX_POSTS_QUERY {
     # all blog posts, sorted by most recent

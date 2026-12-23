@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { FilterContext } from './index';
 
 // ? provider component wraps entire app in gatsby-(browser|node).js
@@ -42,5 +43,9 @@ class FilterContextWrapper extends React.Component {
     );
   }
 }
+
+FilterContextWrapper.propTypes = {
+  children: PropTypes.node,
+};
 
 export default FilterContextWrapper;

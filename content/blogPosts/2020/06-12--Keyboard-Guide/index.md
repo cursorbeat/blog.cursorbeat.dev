@@ -17,7 +17,7 @@ I type ~40-70h on different Keyboards every week and in the last years I had use
 
 ### 1. _„HomeOffice“:_
 
-**[Filco Majestouch Convertible 2 TKL](https://www.diatec.co.jp/en/list.php?s[]=100:1001:0&s[]=120:1014:0)** + **[Majestouch TenKeyPad 2 Professional](https://www.diatec.co.jp/en/det.php?prod_c=3240)** + Palm-Rest
+**[Filco Majestouch Convertible 2 TKL](https://web.archive.org/web/20211024021625/https://www.diatec.co.jp/en/list.php?s%5B%5D=100:1001:0&s%5B%5D=120:1014:0)** + **[Majestouch TenKeyPad 2 Professional](https://web.archive.org/web/20200919181740/https://www.diatec.co.jp/en/det.php?prod_c=3240)** + Palm-Rest
 
 ![Filco TKL keyboard with mouse and numpad](./Filco-TKL-Numpad.jpg "Filco TKL Keyboard Combo")
 
@@ -44,7 +44,7 @@ I type ~40-70h on different Keyboards every week and in the last years I had use
 
 ### 3. _„Office“ :_
 
-**[Logitech MX Keys](https://www.logitech.com/en-gb/product/mx-keys-wireless-keyboard)** + Palm-Rest
+**[Logitech MX Keys](https://web.archive.org/web/20200702021748/https://www.logitech.com/en-gb/product/mx-keys-wireless-keyboard)** + Palm-Rest
 
 ![Logitech MX Keys with palm rest](./Logitech-MX-Keys.jpg "Logitech MX Keys")
 
@@ -57,7 +57,7 @@ I type ~40-70h on different Keyboards every week and in the last years I had use
 
 ### 4. _„Share/Spare/Couch“ :_
 
-**[Logitech K380](https://www.logitech.com/en-gb/product/multi-device-keyboard-k380)** -
+**[Logitech K380](https://web.archive.org/web/20201204211413/https://www.logitech.com/en-gb/product/multi-device-keyboard-k380)** -
 
 > ➖ A timeless design would be better  
 > ➖ Batteries not changeable
@@ -78,7 +78,7 @@ I type ~40-70h on different Keyboards every week and in the last years I had use
 
 ### 6. _„Game/Fun“ :_
 
-**[Vortex Poker II](http://www.vortexgear.tw/vortex2_3.asp?kind=47&kind2=220&sn=6&so6=open)** + PBT Keycaps
+**[Vortex Poker II](https://www.vortexgear.tw/)** + PBT Keycaps
 
 ![Vortex Poker II in a icy modded case](./Vortex-PokerII.jpg "Vortex Poker II")
 
@@ -101,9 +101,9 @@ I type ~40-70h on different Keyboards every week and in the last years I had use
 
 ### Mechanical Keyboard I would like to test
 
-- [REALFORCE R2 PFU Limited Edition Silent TKL](https://www.realforcekeyboards.com)
-- [Caps-Unlocked CU80](https://caps-unlocked.com/group-buy-cu80-round-2/)
-- [Code V3 TKL](https://codekeyboards.com) (WASD Keyboards)
+- [REALFORCE R2 PFU Limited Edition Silent TKL](https://web.archive.org/web/20201216235659/https://www.realforcekeyboards.com/uk/)
+- [Caps-Unlocked CU80](https://web.archive.org/web/20200505050914/https://caps-unlocked.com/group-buy-cu80-round-2/)
+- [Code V3 TKL](https://web.archive.org/web/20210115123752/http://codekeyboards.com/) (WASD Keyboards)
 - [Keystone Analog Tactile Mechanical Keyboard](https://kono.store/products/keystone-analog-mechanical-keyboard)
 - [Ultimate Hacking Keyboard](https://ultimatehackingkeyboard.com)
 
@@ -114,13 +114,13 @@ I can highly recommend to use a matching hight palm rest for adjusting the angle
 ## Spring vs Rubber
 
 If you really need or like to be silent - or you like a really short/soft key-travel - go for Rubber, otherwise I would always recommend [mechanical Spring based Key-Switches](https://www.mechanicalkeyboards.com/switches/). With [Cherry MX-Brown](https://www.cherrymx.de/mx-original/mx-brown.html) or equivalent like, you will never make a bad choice - it could make sense to [test all of them](https://de.aliexpress.com/wholesale?SearchText=key+switch+tester) if you want to build your own keyboard with a diy-kit. If you want to go crazy you can also fine tune all of those MX style switches with lube, custom springs or o-rings.
-My favorits are the [Topre](https://www.keychatter.com/topre-switches/) 45g switches in terms of sound and their nice smooth and balanced key-travel, but they are only available in a few expensive Keyboards. The worst choice in my opinion is a rubber key-switch with long key-travel - makes no sense to me.
+My favorits are the [Topre](https://web.archive.org/web/20210118035643/https://www.keychatter.com/topre-switches/) 45g switches in terms of sound and their nice smooth and balanced key-travel, but they are only available in a few expensive Keyboards. The worst choice in my opinion is a rubber key-switch with long key-travel - makes no sense to me.
 
 ## Layouts
 
 There are those three major base key layouts ANSI, ISO and JIS - But there are still more around like KS, ABTN and others.
 Which layout you should choose depends on your language and your tasks. It could make sense to go for a ANSI/US layout if you are a german software developer like me. But then you have trouble to map those needed german letters like ü, ö and ä in a quickly reachable way. If you use a JIS key layout you would have up to 109 base Keys (+ additional ones like F1-Fx, arrow keys, numpad, etc.) - so with a bit of work you will get every visual language layout mapped.
-Regarding the visual layout there are a lot of different language specific "default" printigs available. It's a good decision to use a keyboard with switchable key-caps (like cherry mx, Alps or Topre ) standard to be able to change the visual layout in terms of color, printing, [profile](https://thekeeblog.com/overview-of-different-keycap-profiles/) and [material/texture](https://mechanicalkeyboardinfo.com/abs-vs-pbt-vs-pom-keycap-plastic/). On my HHKB keyboard I liked to have a DCS profile, PBT sandy grip and no printings at all to don't get in any conflict between the visual and mechanical layout.
+Regarding the visual layout there are a lot of different language specific "default" printigs available. It's a good decision to use a keyboard with switchable key-caps (like cherry mx, Alps or Topre ) standard to be able to change the visual layout in terms of color, printing, [profile](https://thekeeblog.com/overview-of-different-keycap-profiles/) and [material/texture](https://web.archive.org/web/20220813183011/https://mechanicalkeyboardinfo.com/abs-vs-pbt-vs-pom-keycap-plastic/). On my HHKB keyboard I liked to have a DCS profile, PBT sandy grip and no printings at all to don't get in any conflict between the visual and mechanical layout.
 
 But then we get to the functional layout witch depends on the operating system and language default, but could be customised. There are a lot of alternative layouts like [Dvorak](https://www.dvzine.org), [Colmark](http://colemak.com/), or [Neo2](https://neo-layout.org). You can find a list of alternative en/de layouts [here](https://git.neo-layout.org/neo/neo-layout/wiki/Verweise%20auf%20andere%20Projekte).
 
@@ -130,7 +130,7 @@ And if this isn't still not enough you can also tweak all this by adding additio
 
 ## Upcoming evolutions
 
-- [Low profile mechanical switches](https://www.kailhswitch.com/mechanical-keyboard-switches/low-profile-key-switches/) like the [FILCO Majestouch Stingray](https://www.diatec.co.jp/en/Stingray/)
+- [Low profile mechanical switches](https://www.kailhswitch.com/mechanical-keyboard-switches/low-profile-key-switches/) like the [FILCO Majestouch Stingray](https://web.archive.org/web/20201202003533/https://www.diatec.co.jp/en/Stingray/)
 - [Beam-Spring](https://www.youtube.com/watch?v=gFYoh5VcZvg) with [Hall-Effect](https://en.wikipedia.org/wiki/File:Hall_Sensor.webm) sense Key-Switches like the upcomming [Silo Beam](https://kono.store/blogs/keyboards/silo-beam) („AI“ typing correction, gas pedal like key press levels)
 
 ## Recommendations

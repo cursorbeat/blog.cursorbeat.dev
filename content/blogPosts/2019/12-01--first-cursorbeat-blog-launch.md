@@ -13,7 +13,7 @@ tags:
 type: "blogPost"
 ---
 
-The cursor beats and running letters mark down the line in the [text.app](https://marktext.app) for this [static.site](https://www.gatsbyjs.org) powerd Blog.
+The cursor beats and running letters mark down the line in the [text.app](https://github.com/marktext/marktext) for this [static.site](https://www.gatsbyjs.org) powerd Blog.
 
 In the first steps everything here will be about Apps/Tools, Software-Development, DevOps and some storys worth to be told around those topics.
 

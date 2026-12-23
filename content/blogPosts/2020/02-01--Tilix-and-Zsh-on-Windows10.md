@@ -45,7 +45,7 @@ I use a little trick to hide a default terminal session window in the background
 
  `C:\Windows\System32\wsl.exe -d WLinux -- tmux -c "zsh ~/Tilix_WSL-Launcher.zsh"`
 
-And in the WSL instance (here WLinux) you only need to place a [shell script](https://raw.githubusercontent.com/Adrian-Grimm/DotFiles/master/Tilix_WSL-Launcher.zsh) which will start X410 and Tilix in Windows with no visible startup console:
+And in the WSL instance (here WLinux) you only need to place a [shell script](https://raw.githubusercontent.com/Adrian-Grimm/DotFiles/e37ddeeaee1d6ec85a6823083f7ef05e7e08c0f8/Tilix_WSL-Launcher.zsh) which will start X410 and Tilix in Windows with no visible startup console:
 
 ```shell
 #bin! zsh
