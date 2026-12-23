@@ -1,19 +1,14 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 const HamburgerButton = styled.button`
-  outline: none;
   position: fixed;
   top: 19px;
   right: 15px;
   z-index: 100;
 
-  &::selection {
-    outline: none;
-  }
-
   .hamburger {
-    outline: none;
     display: inline-block;
     cursor: pointer;
 
@@ -33,12 +28,10 @@ const HamburgerButton = styled.button`
   }
 
   .hamburger-box {
-    outline: none;
     width: 40px;
     height: 24px;
     display: inline-block;
     position: relative;
-    outline: none;
   }
 
   .hamburger-inner {
@@ -150,6 +143,11 @@ const Hamburger = ({ mobileNavIsOpen, action }) => {
       </span>
     </HamburgerButton>
   );
+};
+
+Hamburger.propTypes = {
+  mobileNavIsOpen: PropTypes.bool.isRequired,
+  action: PropTypes.func.isRequired,
 };
 
 export default Hamburger;

@@ -1,29 +1,22 @@
 import { useEffect, useState } from 'react';
 
-const useScrollListener = px => {
-  let [isScrolled, setIsScrolled] = useState(false);
-  const pixels = px ? px : 30;
-
-  const _handleScroll = () => {
-    if (
-      document.body.scrollTop > pixels ||
-      document.documentElement.scrollTop > pixels
-    ) {
-      setIsScrolled((isScrolled = true));
-    } else {
-      setIsScrolled((isScrolled = false));
-    }
-  };
+const useScrollListener = (pixels = 30) => {
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('scroll', _handleScroll);
+    const handleScroll = () => {
+      setIsScrolled(
+        document.body.scrollTop > pixels ||
+          document.documentElement.scrollTop > pixels
+      );
+    };
 
-      return () => {
-        window.removeEventListener('scroll', _handleScroll);
-      };
-    }
-  }, []);
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [pixels]);
 
   return isScrolled;
 };

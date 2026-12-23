@@ -10,7 +10,8 @@ const MobileNav = ({ mobileNavIsOpen, action }) => {
       <Hamburger mobileNavIsOpen={mobileNavIsOpen} action={action} />
 
       <div className="mobileNav">
-        <div className="darkLayer" onClick={action} />
+        {/* mouse shortcut only, keyboard users close the menu with the button */}
+        <div className="darkLayer" aria-hidden="true" onClick={action} />
         <div id="mobileMenu">
           <nav>
             <ul>

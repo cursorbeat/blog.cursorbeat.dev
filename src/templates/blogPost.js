@@ -91,6 +91,10 @@ export default BlogPost;
 
 export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
 
+Head.propTypes = {
+  data: PropTypes.object.isRequired,
+};
+
 export const BLOG_POST_QUERY = graphql`
   query BLOG_POST_QUERY($slug: String!, $imgRegEx: String) {
     mdx(frontmatter: { slug: { eq: $slug } }) {

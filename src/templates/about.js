@@ -83,6 +83,10 @@ export default About;
 
 export const Head = ({ data }) => <Seo seo={buildSeo(data)} />;
 
+Head.propTypes = {
+  data: PropTypes.object.isRequired,
+};
+
 export const ABOUT_PAGE_QUERY = graphql`
   query ABOUT_PAGE_QUERY($id: String!) {
     mdx(id: { eq: $id }) {

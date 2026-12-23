@@ -84,6 +84,6 @@ This should be the result:
 
 - Thx to: https://apple.stackexchange.com/questions/239395/and-keys-are-swapped
 - [QMK Firmware](https://qmk.fm)
-	- [QMK Keycodes](https://docusaurus.qmk.fm/keycodes/)
-	- [QMK Default Keymaps](https://docusaurus.qmk.fm/faq_keymap)
+	- [QMK Keycodes](https://docs.qmk.fm/keycodes)
+	- [QMK Default Keymaps](https://docs.qmk.fm/faq_keymap)
 - [VIA Firmware](https://www.caniusevia.com)
